@@ -3,6 +3,15 @@ const taskInput = document.querySelector('#task-input');
 const taskList = document.querySelector('#task-list');
 const emptyMessage = document.querySelector('#empty-message');
 const clearAllButton = document.querySelector('#clear-all-button');
+const themeToggle = document.querySelector('#theme-toggle');
+
+function updateThemeButton() {
+  const isDarkMode = document.body.classList.contains('dark-mode');
+  themeToggle.setAttribute('aria-pressed', String(isDarkMode));
+  themeToggle.innerHTML = isDarkMode
+    ? '<span aria-hidden="true">☀️</span> Light mode'
+    : '<span aria-hidden="true">🌙</span> Dark mode';
+}
 
 function updateEmptyMessage() {
   const hasTasks = taskList.children.length > 0;
@@ -68,4 +77,15 @@ clearAllButton.addEventListener('click', () => {
   taskInput.focus();
 });
 
+themeToggle.addEventListener('click', () => {
+  const isDarkMode = document.body.classList.toggle('dark-mode');
+  localStorage.setItem('todo-theme', isDarkMode ? 'dark' : 'light');
+  updateThemeButton();
+});
+
+if (localStorage.getItem('todo-theme') === 'dark') {
+  document.body.classList.add('dark-mode');
+}
+
 updateEmptyMessage();
+updateThemeButton();
