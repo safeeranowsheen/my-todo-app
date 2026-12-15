@@ -2,9 +2,12 @@ const todoForm = document.querySelector('#todo-form');
 const taskInput = document.querySelector('#task-input');
 const taskList = document.querySelector('#task-list');
 const emptyMessage = document.querySelector('#empty-message');
+const clearAllButton = document.querySelector('#clear-all-button');
 
 function updateEmptyMessage() {
-  emptyMessage.hidden = taskList.children.length > 0;
+  const hasTasks = taskList.children.length > 0;
+  emptyMessage.hidden = hasTasks;
+  clearAllButton.hidden = !hasTasks;
 }
 
 function createTask(taskText) {
@@ -51,6 +54,18 @@ todoForm.addEventListener('submit', (event) => {
   taskInput.value = '';
   taskInput.focus();
   updateEmptyMessage();
+});
+
+clearAllButton.addEventListener('click', () => {
+  const shouldClear = window.confirm('Are you sure you want to delete all tasks?');
+
+  if (!shouldClear) {
+    return;
+  }
+
+  taskList.replaceChildren();
+  updateEmptyMessage();
+  taskInput.focus();
 });
 
 updateEmptyMessage();

@@ -145,6 +145,20 @@ button {
   text-decoration: line-through;
 }
 
+.clear-all-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px 14px;
+  border: 1px solid #fecaca;
+  color: var(--danger);
+  background: #fff;
+}
+
+.clear-all-button:hover,
+.clear-all-button:focus-visible {
+  background: #fef2f2;
+}
+
 .delete-button {
   padding: 6px 8px;
   color: var(--danger);
